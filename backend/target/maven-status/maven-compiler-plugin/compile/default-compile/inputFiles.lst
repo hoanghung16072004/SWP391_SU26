@@ -1,0 +1,14 @@
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\BackendApplication.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\config\OpenApiConfig.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\controller\AuthController.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\dto\AuthDtos.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\dto\UserDto.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\entity\User.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\exception\ApiException.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\exception\GlobalExceptionHandler.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\repository\UserRepository.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\security\JwtAuthenticationFilter.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\security\JwtUtils.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\security\SecurityConfig.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\service\CustomUserDetailsService.java
+C:\SWP391_SU26\backend\src\main\java\com\tutorfinder\backend\util\ApiResponse.java
