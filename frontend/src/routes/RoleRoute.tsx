@@ -10,7 +10,7 @@ export function RoleRoute({ allowedRoles, children }: RoleRouteProps) {
   const { user } = useAuth();
 
   if (!user || !allowedRoles.includes(user.role as any)) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/unauthorized" replace />;
   }
 
   return children;

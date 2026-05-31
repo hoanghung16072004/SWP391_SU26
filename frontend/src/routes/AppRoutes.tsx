@@ -37,17 +37,22 @@ const UserManagementPage = lazy(() => import('../features/admin/UserManagementPa
 const AdminVerifyDashboardPage = lazy(() => import('../features/admin/AdminVerifyDashboardPage'));
 const AdminJobApprovalPage = lazy(() => import('../features/admin/AdminJobApprovalPage'));
 const BookingManagementPage = lazy(() => import('../features/admin/BookingManagementPage'));
+const AdminDashboardPage = lazy(() => import('../features/admin/AdminDashboardPage'));
+const TutorManagementPage = lazy(() => import('../features/admin/TutorManagementPage'));
+const SettingsPage = lazy(() => import('../features/admin/SettingsPage'));
+const UnauthorizedPage = lazy(() => import('../features/auth/UnauthorizedPage'));
 
 function AppRoutes() {
   return (
     <Suspense fallback={<Loader />}> 
       <Routes>
         <Route path="/auth" element={<AuthLayout />}>
-  <Route path="login" element={<LoginPage />} />
-  <Route path="register" element={<RegisterPage />} />
-  <Route path="forgot-password" element={<ForgotPasswordPage />} />
-  <Route path="verify-otp" element={<OtpVerificationPage />} />
-</Route>
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+          <Route path="forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="verify-otp" element={<OtpVerificationPage />} />
+        </Route>
+        <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
         <Route element={<DefaultLayout />}>
           <Route index element={<HomePage />} />
@@ -208,10 +213,13 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         >
+          <Route path="dashboard" element={<AdminDashboardPage />} />
           <Route path="users" element={<UserManagementPage />} />
+          <Route path="tutors" element={<TutorManagementPage />} />
+          <Route path="bookings" element={<BookingManagementPage />} />
+          <Route path="settings" element={<SettingsPage />} />
           <Route path="verification" element={<AdminVerifyDashboardPage />} />
           <Route path="job-approval" element={<AdminJobApprovalPage />} />
-          <Route path="bookings" element={<BookingManagementPage />} />
         </Route>
       </Routes>
     </Suspense>

@@ -4,37 +4,39 @@ import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 
 @Entity
-@Table(name = "users", indexes = {
-    @Index(name = "IX_Users_Email", columnList = "email")
+@Table(name = "Users", indexes = {
+    @Index(name = "IX_Users_Email", columnList = "Email")
 })
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "UserId")
     private Integer userId;
 
-    @Column(nullable = false, length = 200)
+    @Column(name = "FullName", nullable = false, length = 200)
     private String fullName;
 
-    @Column(nullable = false, length = 256, unique = true)
+    @Column(name = "Email", nullable = false, length = 256, unique = true)
     private String email;
 
-    @Column(nullable = false, length = 512)
+    @Column(name = "PasswordHash", nullable = false, length = 512)
     private String passwordHash;
 
-    @Column(nullable = false, length = 50)
-    private String role; // Student/Tutor/Admin/Parent
+    @Enumerated(EnumType.STRING)
+    @Column(name = "Role", nullable = false, length = 50)
+    private RoleType role; // Student/Tutor/Admin/Parent
 
-    @Column(length = 512)
+    @Column(name = "AvatarUrl", length = 512)
     private String avatarUrl;
 
-    @Column(nullable = false, length = 50)
+    @Column(name = "Status", nullable = false, length = 50)
     private String status;
 
-    @Column(nullable = false)
+    @Column(name = "CreatedAt", nullable = false)
     private OffsetDateTime createdAt;
 
-    @Column
+    @Column(name = "UpdatedAt")
     private OffsetDateTime updatedAt;
 
     // Getters and setters omitted for brevity - implementation to follow via IDE or Lombok
@@ -71,11 +73,11 @@ public class User {
         this.passwordHash = passwordHash;
     }
 
-    public String getRole() {
+    public RoleType getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(RoleType role) {
         this.role = role;
     }
 

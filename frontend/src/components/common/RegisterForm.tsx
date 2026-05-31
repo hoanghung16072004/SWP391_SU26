@@ -39,8 +39,8 @@ export function RegisterForm() {
       isValid = false;
     }
 
-    // Basic strong password policy: min 8 chars, 1 uppercase, 1 lowercase, 1 number
-    const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+    // Password policy must match backend @Pattern: min 8 chars, uppercase, lowercase, digit, special char (@$!%*?&)
+    const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
     if (!password) {
       newErrors.password = 'Vui lòng nhập mật khẩu.';
       isValid = false;
@@ -48,7 +48,7 @@ export function RegisterForm() {
       newErrors.password = 'Mật khẩu phải có ít nhất 8 ký tự.';
       isValid = false;
     } else if (!strongPasswordRegex.test(password)) {
-      newErrors.password = 'Mật khẩu phải chứa ít nhất một chữ hoa, chữ thường và số.';
+      newErrors.password = 'Mật khẩu phải chứa ít nhất một chữ hoa, chữ thường, số và ký tự đặc biệt (@$!%*?&).';
       isValid = false;
     }
 
@@ -80,16 +80,27 @@ export function RegisterForm() {
     try {
       await authApi.register({ fullName, email, password, role } as any);
 
-      // Pass state so the OTP screen knows which email to verify
-      navigate('/auth/verify-otp', { 
-        state: { email, purpose: 'Registration' } 
+      // Registration successful → redirect to login with success message
+      navigate('/auth/login', {
+        state: { message: 'Đăng ký thành công! Vui lòng đăng nhập.' }
       });
     } catch (err: any) {
       if (err.response) {
         if (err.response.status === 409) {
-          setErrors({ email: 'Email đã tồn tại.' });
-        } else if (err.response.status === 400 && err.response.data?.details) {
-           setErrors({ server: 'Dữ liệu không hợp lệ. Vui lòng kiểm tra lại.' });
+          setErrors({ email: 'Email này đã được đăng ký. Vui lòng dùng email khác hoặc đăng nhập.' });
+        } else if (err.response.status === 400) {
+          const data = err.response.data;
+          // API spec §15: { code, message, details: [{ field, error }] }
+          if (data?.details?.length) {
+            const fieldErrors: typeof errors = {};
+            data.details.forEach((d: { field: string; error: string }) => {
+              const key = d.field as keyof typeof fieldErrors;
+              fieldErrors[key] = d.error;
+            });
+            setErrors(fieldErrors);
+          } else {
+            setErrors({ server: data?.message || 'Dữ liệu không hợp lệ. Vui lòng kiểm tra lại.' });
+          }
         } else {
           setErrors({ server: err.response.data?.message || 'Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.' });
         }

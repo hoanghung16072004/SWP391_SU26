@@ -16,7 +16,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const accessToken = localStorage.getItem('accessToken');
       const refreshToken = localStorage.getItem('refreshToken');
 
-      if (storedUser && accessToken && refreshToken) {
+      if (storedUser && accessToken) {
         try {
           setUser(JSON.parse(storedUser));
         } catch (error) {
